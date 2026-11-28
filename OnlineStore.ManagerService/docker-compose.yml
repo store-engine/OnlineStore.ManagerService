@@ -1,0 +1,25 @@
+version: '3.4'
+
+services:
+  onlinestore.managerservice.api:
+    # Legacy ACR rollback: onlinestorecr.azurecr.io/onlinestore.managerservice.api:1.0.3
+    image: ghcr.io/store-engine/onlinestore.managerservice.api:latest
+    build:
+      context: .
+      dockerfile: OnlineStore.ManagerService.Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5003;https://+:7003
+      - CORS_ORIGINS=http://localhost:8080;http://host.docker.internal:8080;http://192.168.50.180:8080;http://localhost:5002;http://host.docker.internal:5002;http://localhost:5000;http://host.docker.internal:5000
+      - SERVICE_BUS_TYPE=queue
+      - SERVICE_BUS_CONNECTION_STRING=Endpoint=sb://YOUR_SERVICE_BUS_NAMESPACE.servicebus.windows.net/;SharedAccessKeyName=common-access;SharedAccessKey=YOUR_SERVICE_BUS_KEY
+      - CONNECTION_STRING=Server=tcp:YOUR_AZURE_SQL_SERVER,1433;Initial Catalog=estoreManagerDB;Persist Security Info=False;User ID=YOUR_USERNAME;Password=YOUR_PASSWORD;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;
+    ports:
+    - '5003:5003'
+    - '7003:7003'
+#     networks:
+#     - estore-net
+
+# networks:
+#   estore-net:
+#     driver: bridge
